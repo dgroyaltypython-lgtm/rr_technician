@@ -9,7 +9,7 @@ class FieldApi {
   Uri _uri(String path) => Uri.parse('${baseUrl.replaceAll(RegExp(r'/+$'), '')}$path');
 
   Future<Map<String, dynamic>> _request(String method, String path,
-      {String? token, Map<String, dynamic>? body}) async {
+      {Map<String, dynamic>? body}) async {
     final headers = <String, String>{'Accept': 'application/json'};
     if (body != null) headers['Content-Type'] = 'application/json';
     http.Response response;

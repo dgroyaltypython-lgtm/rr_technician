@@ -12,6 +12,8 @@ copy /Y android_overlay\app\src\main\AndroidManifest.xml android\app\src\main\An
 if errorlevel 1 goto failed
 python patch_android.py
 if errorlevel 1 goto failed
+python ensure_flutter_test.py
+if errorlevel 1 goto failed
 echo.
 echo Android project prepared. Run: flutter pub get ^&^& flutter analyze ^&^& flutter build apk --release
 pause

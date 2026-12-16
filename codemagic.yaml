@@ -15,6 +15,7 @@ workflows:
           fi
           cp android_overlay/app/src/main/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
           python3 patch_android.py
+          python3 ensure_flutter_test.py
       - name: Get Flutter packages
         script: flutter pub get
       - name: Analyze Flutter project

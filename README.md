@@ -35,7 +35,7 @@ This source bundle contains `codemagic.yaml`. Push the contents of this folder t
 1. Uses Flutter 3.50.3 on Codemagic.
 2. Generates the native Android project with `flutter create` so Gradle/AGP/Gradle Wrapper versions match that installed Flutter SDK.
 3. Applies the Android camera and foreground-location permissions/service manifest.
-4. Runs `flutter pub get` and `flutter analyze`.
+4. Rewrites Flutter’s generated starter test with project-specific QR parsing tests, then runs `flutter pub get` and `flutter analyze`. This prevents the generic `material_ui` / `MyApp` test template from breaking analysis.
 5. Builds `flutter build apk --release` and exposes the APK artifact.
 
 No email recipient or signing credential is required for a test/sideload build. For Google Play distribution, configure your own Android upload keystore in Codemagic and adapt the build/signing workflow according to Codemagic's official signing guide.
